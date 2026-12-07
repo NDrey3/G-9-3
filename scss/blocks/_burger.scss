@@ -1,0 +1,37 @@
+.burger {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  width: 32px;
+  position: relative;
+  z-index: 20;
+  $root: &;
+
+  &__icon {
+    &-top {
+      transform-origin: center;
+      transition: transform $transition-300, color $transition-300;
+    }
+
+    &-down {
+      transform-origin: center;
+      transition: transform $transition-300, color $transition-300;
+    }
+  }
+
+  .header--open & {
+    #{$root}__icon-top {
+      transform: translate(-3px, 4px) rotate(45deg);
+      color: $color-white;
+    }
+
+    #{$root}__icon-down {
+      transform: translate(-3px, -3px) rotate(-45deg);
+      color: $color-white;
+    }
+  }
+}
