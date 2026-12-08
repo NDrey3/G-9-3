@@ -16,6 +16,14 @@ body {
   line-height: 24px;
   color: $color-black-russian;
   background-color: $color-white-smoke;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:has(.header--open) {
+    overflow: hidden;
+  }
 }
 
 main {

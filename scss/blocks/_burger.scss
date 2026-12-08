@@ -9,9 +9,19 @@
   width: 32px;
   position: relative;
   z-index: 20;
+  color: $color-black;
+  cursor: pointer;
   $root: &;
 
+  &:hover {
+    #{$root}__icon {
+      transform: scale(1.1);
+    }
+  }
+
   &__icon {
+    transition: transform $transition-300;
+
     &-top {
       transform-origin: center;
       transition: transform $transition-300, color $transition-300;

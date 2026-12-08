@@ -1,26 +1,7 @@
 .footer {
   padding: 0 0 30px;
   $root: &;
-
-  &--nav {
-    padding: 0;
-    margin: auto 0 0 0;
-    position: relative;
-
-    #{$root}__logo {
-      color: $color-white;
-    }
-
-    #{$root}__copyright {
-      color: $color-white;
-    }
-
-    #{$root}__link {
-      color: $color-white;
-      text-decoration: underline;
-    }
-  }
-
+     transition: transform $transition-300 0.1s;
 
   &__logo {
     display: flex;
@@ -44,5 +25,33 @@
     font-size: 14px;
     line-height: 20px;
     color: $color-blue;
+  }
+
+  &--nav {
+    transform: translateY(30px);
+    // transition: transform $transition-300 0.1s;
+  }
+
+  body:has(.header--open) &--nav {
+    padding: 0;
+    margin: auto 0 0 0;
+    position: fixed;
+    bottom: 28px;
+    left: 0;
+    z-index: 30;
+    transform: translateY(0);
+
+    #{$root}__logo {
+      color: $color-white;
+    }
+
+    #{$root}__copyright {
+      color: $color-white;
+    }
+
+    #{$root}__link {
+      color: $color-white;
+      text-decoration: underline;
+    }
   }
 }

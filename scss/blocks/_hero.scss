@@ -44,7 +44,7 @@
     position: absolute;
     bottom: 0;
     right: -59px;
-
+    animation: spiner linear 11s infinite;
   }
 
   &__mouse-button {
@@ -55,5 +55,31 @@
     border: none;
     padding: 0;
     margin: auto auto 0;
+  }
+
+  &__icon-mouse-point {
+    animation: fadeDown linear 1s infinite;
+  }
+}
+
+@keyframes spiner {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeDown {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
   }
 }

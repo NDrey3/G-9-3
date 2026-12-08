@@ -6,9 +6,26 @@
   left: 0;
   width: 100%;
   z-index: 10;
-  transition: opacity $transition-300;
+  overflow: hidden;
+
+  $root: &;
+
+  &::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(171.29deg, #1919EF 0%, #060698 100%);
+    opacity: 0;
+    transition: opacity $transition-300;
+    pointer-events: none;
+  }
 
   &__wrapper {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -24,11 +41,84 @@
     }
   }
 
-    &--open {
-    background: linear-gradient(171.29deg, #1919EF 0%, #060698 100%);
+  &__nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    top: 100px;
+    left: 30px;
+    pointer-events: none;
+  }
 
-     opacity: 1;
+  &__nav-item {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
 
+  &--open {
+    min-height: 100vh;
 
+    &::before {
+      opacity: 1;
+    }
+
+    #{$root}__wrapper {
+      margin-bottom: 38px;
+    }
+
+    #{$root}__logo {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #{$root}__nav-list {
+      pointer-events: unset;
+
+      #{$root}__nav-item {
+        opacity: 1;
+        transform: translateX(0);
+        transition: opacity $transition-300, transform $transition-300;
+      }
+
+      #{$root}__nav-item:nth-child(1) {
+        transition-delay: 0s;
+      }
+
+      #{$root}__nav-item:nth-child(2) {
+        transition-delay: 0.05s;
+      }
+
+      #{$root}__nav-item:nth-child(3) {
+        transition-delay: 0.1s;
+      }
+
+      #{$root}__nav-item:nth-child(4) {
+        transition-delay: 0.15s;
+      }
+
+      #{$root}__nav-item:nth-child(5) {
+        transition-delay: 0.2s;
+      }
+    }
+
+    #{$root}__nav-link {
+      display: flex;
+      font-weight: 300;
+      font-size: 32px;
+      line-height: 36px;
+      text-transform: uppercase;
+      color: $color-white;
+      cursor: pointer;
+      transition: transform $transition-300;
+
+      &:hover {
+        transform: translateX(5px);
+      }
+    }
   }
 }
