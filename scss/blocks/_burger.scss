@@ -13,12 +13,6 @@
   cursor: pointer;
   $root: &;
 
-  &:hover {
-    #{$root}__icon {
-      transform: scale(1.1);
-    }
-  }
-
   &__icon {
     transition: transform $transition-300;
 

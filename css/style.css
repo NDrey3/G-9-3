@@ -444,7 +444,6 @@ svg {
   position: fixed;
   top: 100px;
   left: 30px;
-  pointer-events: none;
 }
 .header__nav-item {
   opacity: 0;
@@ -496,10 +495,6 @@ svg {
 .header--open .header__nav-link {
   pointer-events: all;
   cursor: pointer;
-  transition: transform ease-in 0.3s;
-}
-.header--open .header__nav-link:hover {
-  transform: translateX(5px);
 }
 
 .burger {
@@ -515,9 +510,6 @@ svg {
   z-index: 20;
   color: #000000;
   cursor: pointer;
-}
-.burger:hover .burger__icon {
-  transform: scale(1.1);
 }
 .burger__icon {
   transition: transform ease-in 0.3s;
@@ -557,8 +549,6 @@ svg {
   text-transform: uppercase;
   color: #1919EF;
   margin: 0 0 60px 0;
-  opacity: 0;
-  animation: fadeIn 0.9s ease-in 0.5s forwards;
 }
 .hero__title-bottom {
   padding: 0 0 0 91px;
@@ -572,8 +562,6 @@ svg {
   font-size: 14px;
   line-height: 20px;
   margin: 0;
-  opacity: 0;
-  animation: fadeIn 0.9s ease-in 0.5s forwards;
 }
 .hero__text:not(:last-child) {
   margin: 0 0 20px 0;
@@ -582,8 +570,8 @@ svg {
   display: flex;
   position: absolute;
   bottom: 0;
-  right: 0;
-  animation: track ease-in 2s forwards, spiner linear 11s infinite;
+  right: -59px;
+  animation: spiner linear 11s infinite;
 }
 .hero__mouse-button {
   display: flex;
@@ -593,24 +581,11 @@ svg {
   border: none;
   padding: 0;
   margin: auto auto 0;
-  opacity: 0;
-  animation: fadeIn 0.9s ease-in 0.5s forwards;
 }
 .hero__icon-mouse-point {
   animation: fadeOutDown linear 1s infinite;
 }
 
-@keyframes track {
-  0% {
-    right: 0;
-  }
-  50% {
-    right: 0;
-  }
-  100% {
-    right: -59px;
-  }
-}
 @keyframes spiner {
   0% {
     transform: rotate(0);
@@ -627,14 +602,6 @@ svg {
   100% {
     opacity: 0;
     transform: translateY(20px);
-  }
-}
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
   }
 }
 .job-motivation {
@@ -692,35 +659,28 @@ svg {
   line-height: 20px;
   color: #1919EF;
 }
-body:has(.header--open) .footer--nav {
+.footer--nav {
   padding: 0;
   margin: auto 0 0 0;
   position: fixed;
   bottom: 28px;
   left: 0;
-  z-index: 30;
-  transform: translateY(100%);
+  pointer-events: none;
   opacity: 0;
-  animation: fadeInUp ease-in 0.3s forwards;
+  transform: opacity ease-in 0.3s;
 }
-body:has(.header--open) .footer--nav .footer__logo {
+.header--open .footer--nav {
+  opacity: 1;
+  pointer-events: all;
+  transform: opacity ease-in 0.3s;
+}
+.header--open .footer--nav .footer__logo {
   color: #ffffff;
 }
-body:has(.header--open) .footer--nav .footer__copyright {
+.header--open .footer--nav .footer__copyright {
   color: #ffffff;
 }
-body:has(.header--open) .footer--nav .footer__link {
+.header--open .footer--nav .footer__link {
   color: #ffffff;
   text-decoration: underline;
-}
-
-@keyframes fadeInUp {
-  0% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
 }/*# sourceMappingURL=style.css.map */

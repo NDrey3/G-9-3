@@ -51,7 +51,6 @@
     position: fixed;
     top: 100px;
     left: 30px;
-    pointer-events: none;
   }
 
   &__nav-item {
@@ -115,11 +114,6 @@
     #{$root}__nav-link {
       pointer-events: all;
       cursor: pointer;
-      transition: transform $transition-300;
-
-      &:hover {
-        transform: translateX(5px);
-      }
     }
   }
 }
