@@ -366,6 +366,10 @@ textarea {
   resize: none;
 }
 
+svg {
+  flex-shrink: 0;
+}
+
 .container {
   max-width: 1280px;
   margin: 0 auto;
@@ -445,6 +449,16 @@ textarea {
 .header__nav-item {
   opacity: 0;
   transform: translateX(-30px);
+  transition: opacity ease-in 0.3s, transform ease-in 0.3s;
+}
+.header__nav-link {
+  display: flex;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 36px;
+  text-transform: uppercase;
+  color: #ffffff;
+  pointer-events: none;
 }
 .header--open {
   min-height: 100vh;
@@ -459,36 +473,28 @@ textarea {
   opacity: 0;
   pointer-events: none;
 }
-.header--open .header__nav-list {
-  pointer-events: unset;
-}
-.header--open .header__nav-list .header__nav-item {
+.header--open .header__nav-item {
   opacity: 1;
   transform: translateX(0);
   transition: opacity ease-in 0.3s, transform ease-in 0.3s;
 }
-.header--open .header__nav-list .header__nav-item:nth-child(1) {
+.header--open .header__nav-item:nth-child(1) {
   transition-delay: 0s;
 }
-.header--open .header__nav-list .header__nav-item:nth-child(2) {
+.header--open .header__nav-item:nth-child(2) {
   transition-delay: 0.05s;
 }
-.header--open .header__nav-list .header__nav-item:nth-child(3) {
+.header--open .header__nav-item:nth-child(3) {
   transition-delay: 0.1s;
 }
-.header--open .header__nav-list .header__nav-item:nth-child(4) {
+.header--open .header__nav-item:nth-child(4) {
   transition-delay: 0.15s;
 }
-.header--open .header__nav-list .header__nav-item:nth-child(5) {
+.header--open .header__nav-item:nth-child(5) {
   transition-delay: 0.2s;
 }
 .header--open .header__nav-link {
-  display: flex;
-  font-weight: 300;
-  font-size: 32px;
-  line-height: 36px;
-  text-transform: uppercase;
-  color: #ffffff;
+  pointer-events: all;
   cursor: pointer;
   transition: transform ease-in 0.3s;
 }
@@ -551,6 +557,8 @@ textarea {
   text-transform: uppercase;
   color: #1919EF;
   margin: 0 0 60px 0;
+  opacity: 0;
+  animation: fadeIn 0.9s ease-in 0.5s forwards;
 }
 .hero__title-bottom {
   padding: 0 0 0 91px;
@@ -564,6 +572,8 @@ textarea {
   font-size: 14px;
   line-height: 20px;
   margin: 0;
+  opacity: 0;
+  animation: fadeIn 0.9s ease-in 0.5s forwards;
 }
 .hero__text:not(:last-child) {
   margin: 0 0 20px 0;
@@ -572,8 +582,8 @@ textarea {
   display: flex;
   position: absolute;
   bottom: 0;
-  right: -59px;
-  animation: spiner linear 11s infinite;
+  right: 0;
+  animation: track ease-in 2s forwards, spiner linear 11s infinite;
 }
 .hero__mouse-button {
   display: flex;
@@ -583,11 +593,24 @@ textarea {
   border: none;
   padding: 0;
   margin: auto auto 0;
+  opacity: 0;
+  animation: fadeIn 0.9s ease-in 0.5s forwards;
 }
 .hero__icon-mouse-point {
-  animation: fadeDown linear 1s infinite;
+  animation: fadeOutDown linear 1s infinite;
 }
 
+@keyframes track {
+  0% {
+    right: 0;
+  }
+  50% {
+    right: 0;
+  }
+  100% {
+    right: -59px;
+  }
+}
 @keyframes spiner {
   0% {
     transform: rotate(0);
@@ -596,7 +619,7 @@ textarea {
     transform: rotate(360deg);
   }
 }
-@keyframes fadeDown {
+@keyframes fadeOutDown {
   0% {
     opacity: 1;
     transform: translateY(0);
@@ -604,6 +627,14 @@ textarea {
   100% {
     opacity: 0;
     transform: translateY(20px);
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 .job-motivation {
@@ -640,7 +671,6 @@ textarea {
 
 .footer {
   padding: 0 0 30px;
-  transition: transform ease-in 0.3s 0.1s;
 }
 .footer__logo {
   display: flex;
@@ -662,9 +692,6 @@ textarea {
   line-height: 20px;
   color: #1919EF;
 }
-.footer--nav {
-  transform: translateY(30px);
-}
 body:has(.header--open) .footer--nav {
   padding: 0;
   margin: auto 0 0 0;
@@ -672,7 +699,9 @@ body:has(.header--open) .footer--nav {
   bottom: 28px;
   left: 0;
   z-index: 30;
-  transform: translateY(0);
+  transform: translateY(100%);
+  opacity: 0;
+  animation: fadeInUp ease-in 0.3s forwards;
 }
 body:has(.header--open) .footer--nav .footer__logo {
   color: #ffffff;
@@ -683,4 +712,15 @@ body:has(.header--open) .footer--nav .footer__copyright {
 body:has(.header--open) .footer--nav .footer__link {
   color: #ffffff;
   text-decoration: underline;
+}
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }/*# sourceMappingURL=style.css.map */

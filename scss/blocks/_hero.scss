@@ -17,6 +17,8 @@
     text-transform: uppercase;
     color: $color-blue;
     margin: 0 0 60px 0;
+    opacity: 0;
+    animation: $fadeIn;
   }
 
   &__title-bottom {
@@ -33,6 +35,8 @@
     font-size: 14px;
     line-height: 20px;
     margin: 0;
+    opacity: 0;
+    animation: $fadeIn;
 
     &:not(:last-child) {
       margin: 0 0 20px 0;
@@ -43,8 +47,8 @@
     display: flex;
     position: absolute;
     bottom: 0;
-    right: -59px;
-    animation: spiner linear 11s infinite;
+    right: 0;
+    animation: track ease-in 2s forwards, spiner linear 11s infinite;
   }
 
   &__mouse-button {
@@ -55,10 +59,24 @@
     border: none;
     padding: 0;
     margin: auto auto 0;
+    opacity: 0;
+    animation: $fadeIn;
   }
 
   &__icon-mouse-point {
-    animation: fadeDown linear 1s infinite;
+    animation: fadeOutDown linear 1s infinite;
+  }
+}
+
+@keyframes track {
+  0% {
+    right: 0;
+  }
+  50% {
+    right: 0;
+  }
+  100% {
+    right: -59px;
   }
 }
 
@@ -66,20 +84,20 @@
   0% {
     transform: rotate(0);
   }
-
   100% {
     transform: rotate(360deg);
   }
 }
 
-@keyframes fadeDown {
+@keyframes fadeOutDown {
   0% {
     opacity: 1;
     transform: translateY(0);
   }
-
   100% {
     opacity: 0;
     transform: translateY(20px);
   }
 }
+
+@include fadeIn

@@ -1,7 +1,6 @@
 .footer {
   padding: 0 0 30px;
   $root: &;
-     transition: transform $transition-300 0.1s;
 
   &__logo {
     display: flex;
@@ -27,11 +26,6 @@
     color: $color-blue;
   }
 
-  &--nav {
-    transform: translateY(30px);
-    // transition: transform $transition-300 0.1s;
-  }
-
   body:has(.header--open) &--nav {
     padding: 0;
     margin: auto 0 0 0;
@@ -39,7 +33,9 @@
     bottom: 28px;
     left: 0;
     z-index: 30;
-    transform: translateY(0);
+    transform: translateY(100%);
+    opacity: 0;
+    animation: fadeInUp $transition-300 forwards;
 
     #{$root}__logo {
       color: $color-white;
@@ -53,5 +49,16 @@
       color: $color-white;
       text-decoration: underline;
     }
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
   }
 }

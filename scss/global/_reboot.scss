@@ -45,3 +45,7 @@ a {
 textarea {
   resize: none;
 }
+
+svg {
+  flex-shrink: 0;
+}
